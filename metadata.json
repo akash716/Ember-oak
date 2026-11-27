@@ -1,0 +1,6 @@
+{
+  "name": "Ember & Oak — Wood-Fired Mediterranean Kitchen",
+  "description": "An intimate, editorial dining experience celebrating seasonal Mediterranean plates, live wood fire, and shared tables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,381 @@
+{
+  "prompt_name": "Ember & Oak — Editorial Restaurant Website Upgrade",
+  "version": "1.0",
+  "target_tool": "Google AI Studio",
+  "role": "You are a senior creative developer, restaurant-brand art director, interaction designer, accessibility specialist, and frontend engineer. Upgrade the existing Ember & Oak restaurant website using the supplied HTML and image assets. Work from the actual source files first; do not produce only a concept, wireframe, or generic new template.",
+  "primary_objective": "Transform the current simple-but-attractive restaurant website into a distinctive, premium, editorial dining experience with tasteful calligraphic accents, purposeful typography motion, scroll-triggered storytelling, and a lightweight optional restaurant concierge chatbot. Preserve the existing dark color palette and primary typography character because the owner likes them. Make the website feel crafted and memorable without sacrificing readability, usability, performance, accessibility, or mobile behavior.",
+  "source_of_truth": {
+    "main_file": "ember-oak-finished.html",
+    "design_handoff": "DESIGN-HANDOFF.md",
+    "design_manifest": "DESIGN-MANIFEST.json",
+    "provided_images": [
+      "hero-table.jpg",
+      "hearth.jpg",
+      "interior.jpg",
+      "octopus.jpg",
+      "spaghetti.jpg",
+      "tagliatelle.jpg"
+    ],
+    "instruction": "Inspect the HTML, all existing styles, JavaScript, semantics, forms, navigation, menu tabs, image viewer, responsive rules, and all provided image files before changing anything. Preserve working behavior and actual content unless an improvement is clearly justified. The uploaded HTML is a standalone HTML document with embedded CSS and JavaScript; do not migrate it to React or another framework just to add motion. If the receiving project already has a framework/build system, follow its existing stack instead."
+  },
+  "existing_site_audit": {
+    "brand": "Ember & Oak — a modern Mediterranean kitchen",
+    "current_sections": [
+      "Sticky navigation with brand, section links, and reservation CTA",
+      "Full-width image hero with headline, description, CTA buttons, and short restaurant details",
+      "Brand story and dining-room image",
+      "Three signature dish cards",
+      "Tabbed seasonal menu for starters, mains, desserts, and drinks",
+      "Food-and-interior gallery with image viewer",
+      "Illustrative testimonials/reviews",
+      "Reservation request form",
+      "Location, hours, contact information, social links, and newsletter footer",
+      "Mobile navigation and mobile call/reservation actions"
+    ],
+    "visual_tokens_to_preserve": {
+      "background": "#171614",
+      "background_soft": "#201e1b",
+      "background_raised": "#292622",
+      "line": "#45403a",
+      "text": "#f2ece2",
+      "muted_text": "#b9b0a5",
+      "accent": "#f28c5c",
+      "accent_hover": "#ffad82",
+      "accent_ink": "#21140e",
+      "success": "#8bd3a0",
+      "error": "#ff9b8c",
+      "content_width": "1240px",
+      "radius": "12px–16px",
+      "font_display": "Georgia, Times New Roman, serif",
+      "font_body": "DM Sans, Segoe UI, Arial, sans-serif"
+    },
+    "current_interaction_baseline": "The source already contains a sticky/scrolled header, a top scroll-progress indicator, hero entrance animation and slow image drift, tabbed menu, mobile navigation, gallery/lightbox behavior, reservation form, newsletter form, and other small states. Audit each before implementation and preserve or improve it rather than adding duplicate handlers.",
+    "asset_path_warning": "The HTML currently references assets/stock/hero-table.jpg and similar paths, but the provided ZIP contains the six JPG files at the archive root. Resolve this mismatch deliberately: either place the files into the matching assets/stock/ directory or update all image paths to match the actual project structure. Do not leave broken image URLs. Verify every image in the browser."
+  },
+  "creative_direction": {
+    "name": "Ember-lit editorial storytelling",
+    "keywords": [
+      "warm, intimate, atmospheric",
+      "premium but welcoming",
+      "editorial food magazine",
+      "human and tactile",
+      "cinematic restraint",
+      "hand-finished details",
+      "Mediterranean wood-fire kitchen"
+    ],
+    "core_idea": "Make scrolling feel like moving through a restaurant story: first the glow of the hearth, then the people and craft behind the food, then signature dishes, a browsable menu, the dining room, and finally a frictionless reservation. Motion should guide attention and add personality, not become the main attraction.",
+    "keep": [
+      "The charcoal/near-black background and warm ember-orange accent",
+      "Warm off-white headings and muted supporting copy",
+      "The current serif-display and clean sans-serif pairing",
+      "The restaurant's wood-fire and shared-table narrative",
+      "Clear section hierarchy, readable menu pricing, and prominent reservation CTAs",
+      "The existing real section content and all useful working controls"
+    ],
+    "avoid": [
+      "A generic template with oversized rounded cards everywhere",
+      "A new color palette that replaces the current charcoal and ember identity",
+      "Gradient backgrounds used as decoration without a reason",
+      "Excessive glassmorphism, neon glows, floating blobs, or random 3D objects",
+      "Constant animation on every element",
+      "A custom cursor that blocks normal pointer affordances",
+      "Forced scroll-jacking or a fake scrollbar",
+      "Overly ornate script fonts for paragraphs or long headings",
+      "Unverified awards, ratings, reviews, opening hours, prices, or location claims",
+      "Stock-image URLs that are not available in the project",
+      "A chatbot that pretends to have live booking, menu, or allergen data"
+    ]
+  },
+  "typography_system": {
+    "preserve_primary_fonts": true,
+    "display": "Keep Georgia/Times New Roman or the exact existing serif display stack for the main headings. Do not globally replace it with a trendy font.",
+    "body": "Keep DM Sans or the existing sans-serif body stack. Maintain comfortable line-height and readable menu descriptions.",
+    "calligraphy_accent": {
+      "purpose": "Add one controlled handwritten/calligraphic layer that makes the identity feel personal and less template-like.",
+      "recommended_font": "Pinyon Script or Allura, with a cursive fallback. Prefer the option that remains legible in the actual layout; use only one script family.",
+      "placement": [
+        "Style a single meaningful word in the hero headline, preferably 'fire' or another existing word, in a refined calligraphic face.",
+        "Add a small handwritten accent such as 'made to be shared' beside or below one story heading only if it fits without crowding.",
+        "Use one fine SVG ink-stroke underline or flourish that draws itself once when the heading enters view."
+      ],
+      "rules": [
+        "Do not rewrite every heading in script.",
+        "Do not use script for body text, navigation, buttons, menu items, prices, labels, or form fields.",
+        "Keep the calligraphic phrase readable on narrow screens and do not let it overlap controls or faces/food in images.",
+        "Preserve the original semantic heading text for search and assistive technology. Use accessible text, not text rendered into an image.",
+        "Keep the script accent in the existing ember palette; do not add pink, beige, gold gradients, or unrelated colors."
+      ]
+    },
+    "heading_treatment": "Use fluid type with clamp(), balanced line lengths, deliberate line breaks only where they remain robust on mobile, and strong contrast between editorial serif type and a restrained script accent. Avoid changing the entire typographic personality merely to make it look trendy."
+  },
+  "motion_design": {
+    "motion_character": "Quietly cinematic, tactile, readable, and responsive to scroll. Use fewer, better animations instead of animating everything.",
+    "suggested_implementation": {
+      "preferred": "Use GSAP with ScrollTrigger for advanced scroll-linked sequences if dependencies can be installed cleanly. Use GSAP SplitText for line/word reveals only if available and properly cleaned up. If this is a dependency-free single HTML page, use IntersectionObserver and CSS transforms/opacity with a graceful fallback instead of adding a large toolchain.",
+      "native_css": "CSS scroll-driven animations may be used only as progressive enhancement because support differs by browser. The page must still look complete when animation-timeline is unsupported.",
+      "performance": "Prefer opacity and transform for common reveals. Avoid animating layout-heavy properties, huge blur filters, large particle canvases, or continuously updating expensive effects. Avoid duplicate scroll listeners if an animation library already handles scroll updates."
+    },
+    "effects": [
+      {
+        "id": "hero_type_reveal",
+        "where": "Hero headline, short kicker, supporting copy, and CTA group",
+        "behavior": "On first load, reveal the headline by line using a clipped/masked upward movement with slight opacity fade and restrained stagger. Let the script-accent word settle a fraction later, then reveal the supporting text and CTAs. Keep the existing entrance feel, but refine timing and sequencing.",
+        "timing": "Approximately 0.65–0.95 seconds for the main heading sequence, with small 0.06–0.12 second stagger intervals",
+        "limits": "Run once on entry. Do not split the headline into individually animated characters by default; line or word reveals are more elegant and easier to read. Do not delay access to the main message."
+      },
+      {
+        "id": "ink_flourish",
+        "where": "One calligraphic word in the hero or story section",
+        "behavior": "Draw a thin custom inline SVG underline or brush-like line with stroke-dashoffset when the accent word comes into view. It should feel like one quick ink gesture, not a decorative looping effect.",
+        "limits": "Keep the SVG inline and lightweight. It must not obscure letters, collide with adjacent text, or become an essential carrier of meaning. Disable or show it statically for reduced-motion users."
+      },
+      {
+        "id": "editorial_section_reveal",
+        "where": "Story section, section headings, menu introduction, reviews, and reservation invitation",
+        "behavior": "Reveal headings with line-mask or gentle vertical movement; reveal paragraphs with a short opacity/translate transition; stagger nearby elements slightly. Use IntersectionObserver or ScrollTrigger with a sensible trigger point.",
+        "limits": "Do not hide all content permanently if JavaScript fails. Start from visible content or use a robust initialized state so the text remains readable without animation support. Avoid repetitive large entrance movements in every section."
+      },
+      {
+        "id": "editorial_image_reveal",
+        "where": "Story photo, signature dishes, and gallery tiles",
+        "behavior": "Use an overflow-hidden image wrapper with a gentle scale from approximately 1.04 to 1.0, or a clip-path reveal for one or two feature images. Combine with a tiny parallax offset only where it improves composition.",
+        "limits": "Use subtle movement only; retain the image focal point, prevent layout shift, and do not parallax every image. Never make essential image content unreachable."
+      },
+      {
+        "id": "fire_story_scrollytelling",
+        "where": "Create or refine one compact story moment in the existing story section; do not invent a new long section just to showcase motion",
+        "behavior": "On desktop, let one short narrative panel remain sticky while three short beats become active in sequence: 'Good ingredients', 'Live fire', and 'A table worth staying for' or equivalent copy grounded in the existing restaurant story. Pair each beat with one existing image (hearth, interior, or food), transitioning through a tasteful crossfade or crop shift.",
+        "limits": "Keep the sequence short and the total pinned scroll distance reasonable. Do not lock the page for a long time. On mobile and reduced-motion settings, convert it into a normal vertical stack with no pinning. Do not fabricate operational claims."
+      },
+      {
+        "id": "signature_dish_interaction",
+        "where": "Three existing signature-dish cards",
+        "behavior": "Give each card a very restrained stagger reveal as the group enters view; on hover, gently lift the card, subtly zoom the image, and reveal a small accent line or detail. Keep prices and dish names immediately visible.",
+        "limits": "No flip cards, hidden essential content, or huge 3D rotations. Touch devices should show the full content without requiring hover."
+      },
+      {
+        "id": "menu_tabs",
+        "where": "Existing menu category controls",
+        "behavior": "Animate the active underline or accent indicator between tabs and transition the menu panel with a brief fade and 6–10px movement. Maintain the current menu data and category labels.",
+        "limits": "Use real tab semantics, keyboard arrow support where appropriate, visible focus, and correct aria-selected/tabpanel relationships. Avoid heavy animation on each individual menu row."
+      },
+      {
+        "id": "scroll_progress_and_navigation",
+        "where": "Current top progress bar and sticky navigation",
+        "behavior": "Keep the thin ember progress line, refine its update logic if needed, and let the header background/backdrop subtly strengthen after scrolling. Preserve the current mobile menu and active section link behavior.",
+        "limits": "Do not add a second progress indicator. Do not hide the header in a way that makes booking or navigation hard to find."
+      },
+      {
+        "id": "gallery_interaction",
+        "where": "Existing gallery and lightbox",
+        "behavior": "Introduce varied but consistent image reveals as the gallery enters view. In the image viewer, use a quick opacity transition and retain useful next/previous or close controls if already present.",
+        "limits": "Keep full keyboard access, Escape-to-close, focus handling, useful alt text, and visible close controls. Avoid a long animation that delays closing."
+      },
+      {
+        "id": "reservation_confirmation",
+        "where": "Existing reservation form",
+        "behavior": "Use subtle input focus states, clear validation messaging, a disabled/loading state when submitting, and a concise confirmation state. Match the current visual system.",
+        "limits": "Do not claim a reservation is confirmed if there is no real reservation backend. Label the current behavior as a demo/request flow or make the confirmation state explicitly say that the request is a demo until a backend is connected. Never fabricate available times."
+      }
+    ],
+    "motion_rules": [
+      "Use one clear animation idea per component and a consistent easing system.",
+      "Do not animate every character in every paragraph; reserve split-type effects for key headings and one or two short labels.",
+      "Avoid loading screens, long intros, scroll hijacking, cursor replacement, and infinite marquee loops unless they serve a clear purpose.",
+      "All content must be available immediately to keyboard users and assistive technology, regardless of animation state.",
+      "Use a site-wide reduced-motion mode and disable or simplify non-essential scroll-driven movement when prefers-reduced-motion is reduce.",
+      "If GSAP is used, clean up timelines and ScrollTriggers when components unmount, on route changes if applicable, and on responsive media-query changes.",
+      "Do not initialize line-splitting before fonts load unless using a reliable auto-resplit mechanism; check the layout after web fonts load and on resize."
+    ]
+  },
+  "image_direction": {
+    "general_rule": "Do not replace the images automatically just because a redesign is requested. First test the supplied images with better crop, contrast, composition, overlays, and placement. Keep the set if it supports the visual story; replace only images that clearly weaken the premium feel or repeat the same composition too often.",
+    "recommended_usage": {
+      "hero-table.jpg": "Current tomato-and-burrata image. It is appetizing and useful for food context, but its brighter overhead composition may feel less cinematic as a full-bleed opening image. Test it with a carefully controlled dark gradient and a focal-point crop. If it still competes with the text, use the hearth image or request/replace only the hero with a high-quality, licensed, editorial photograph of a Mediterranean shared table or wood-fired dish in moody warm light.",
+      "hearth.jpg": "Strong fit for the wood-fire brand story, story scrollytelling, or a supporting atmosphere section. Preserve detail in flames; avoid excessive orange saturation.",
+      "interior.jpg": "Use for the dining room and hospitality story. Crop to emphasize warmth and table setting, not empty ceiling space.",
+      "octopus.jpg": "Use for the charred octopus signature dish and gallery. Check the crop at card and mobile sizes so the plated food remains visible.",
+      "tagliatelle.jpg": "Use for the pasta signature dish. Adjust crop and image box ratio consistently with the other dishes.",
+      "spaghetti.jpg": "Use as a secondary gallery/menu image when useful; the white surface is brighter than the rest of the set, so balance it with crop, neighboring imagery, or a subtle border rather than darkening it until food details are lost."
+    },
+    "image_quality_rules": [
+      "Prefer local supplied assets for reliability; do not invent remote image URLs.",
+      "Use object-fit and object-position deliberately, and keep each image's focal point visible at mobile widths.",
+      "Use real alt text describing the visible food or environment, not keyword stuffing.",
+      "Set width/height or aspect-ratio to prevent layout shift, lazy-load non-hero images, and use the hero image as an appropriate priority image.",
+      "If a replacement is genuinely necessary, request an authentic high-resolution licensed photograph with the same warm Mediterranean/firelight art direction. Do not substitute unrelated luxury steak photography or synthetic-looking food imagery."
+    ]
+  },
+  "layout_and_interaction_improvements": {
+    "page_structure": "Retain all current sections. Improve editorial rhythm with more deliberate whitespace, alternating image/text alignment, small overline labels, thin rules, and occasional full-bleed imagery. Avoid turning every region into a boxed card.",
+    "hero": "Keep a large, atmospheric hero with a legible overlay. Add a subtle scroll cue and preserve two clear CTAs: reserve a table and explore the menu. Keep restaurant facts as a compact, scannable row. The headline must be the visual focus.",
+    "story": "Use an asymmetric editorial grid, confident serif heading, readable text width, and the small calligraphic accent. Avoid adding long copy solely to fill space.",
+    "signature_dishes": "Keep three cards but make image ratios, typography, price alignment, and hover states consistent. Maintain good spacing and enough contrast between surface and background.",
+    "menu": "Keep the tabbed, text-forward menu because it is useful for scanning. Preserve categories, descriptions, price alignment, allergy note, keyboard access, and visible selected state. Do not replace the menu with a carousel that hides items.",
+    "gallery": "Use an editorial collage or asymmetrical grid that still reflows cleanly. Use varied spans sparingly and make sure image viewer controls remain discoverable.",
+    "reviews": "Preserve existing illustrative status. Do not present placeholder testimonials or the sample 4.8 rating as verified public proof. Keep clear labels such as 'sample guest note' or replace the section with an honest brand quote until real reviews are supplied.",
+    "reservation": "Keep the booking form easy to reach and usable with keyboard and touch. Date and time controls must have labels, errors must explain how to fix them, and the submit button must have a clear loading/success state. Use actual backend integration only if supplied; otherwise show a clear demo status.",
+    "footer": "Retain location, opening hours, phone, email, social, footer navigation, and newsletter controls, but treat the current example details as placeholders rather than factual restaurant information.",
+    "responsive_navigation": "Preserve the mobile menu and persistent mobile quick actions if present. Ensure the chat launcher does not overlap those actions, the reservation button, form controls, or the gallery close button."
+  },
+  "optional_chatbot": {
+    "include": true,
+    "name": "Ask Ember",
+    "purpose": "A small, friendly restaurant concierge that helps visitors find menu categories, understand how to reserve, and locate contact details without distracting from the restaurant experience.",
+    "v1_implementation": "Build a lightweight deterministic FAQ/chat widget driven by a local structured data object. Do not add a fake LLM experience or require a backend just to make the first version useful. Architect the response layer so a real server-side AI endpoint can be connected later if desired.",
+    "launcher": "A small circular or pill-shaped button fixed to the bottom-right, using the ember accent carefully, with a simple chat icon and accessible label. Keep it visually secondary to the reservation CTA. Add a tiny greeting indicator only if it does not feel like an aggressive notification.",
+    "initial_message": "Welcome to Ember & Oak. What can I help you find?",
+    "quick_replies": [
+      "Explore the menu",
+      "Allergies and dietary needs",
+      "Hours and location",
+      "Make a reservation",
+      "Contact the restaurant"
+    ],
+    "behavior": [
+      "Quick replies produce useful local answers and can link or scroll to the correct page section.",
+      "The menu reply navigates to the menu section or exposes category choices.",
+      "The allergy reply must say that ingredients and cross-contact should be confirmed directly with restaurant staff; never make guarantees.",
+      "The reservation reply moves the user to the reservation form or opens it in an accessible panel.",
+      "Hours, location, phone, and email must be populated from one central configuration object rather than repeated hardcoded strings.",
+      "For unknown questions, politely explain the bot is a basic guide and provide the contact link/phone rather than hallucinating an answer.",
+      "Provide a clear close button, Escape-to-close behavior, visible keyboard focus, useful labels, and sensible focus management.",
+      "On mobile, keep the chat within the viewport, prevent the software keyboard from hiding the conversation, and avoid blocking persistent call/reservation controls."
+    ],
+    "privacy_and_truthfulness": [
+      "Do not ask for sensitive personal information in chat.",
+      "Do not claim live table availability, accept a booking, send a message, or check an order unless a real service has been integrated.",
+      "Do not expose any API key in client-side JavaScript.",
+      "If a real Gemini/LLM backend is added later, call it through a secure server endpoint, limit its scope to restaurant FAQs, and use grounded restaurant data."
+    ],
+    "visual_style": "Match the charcoal/ember palette, subtle border, rounded corners consistent with the site, compact readable message bubbles, and simple micro-interactions. It should feel like a discreet concierge, not a generic customer-support app."
+  },
+  "accessibility_requirements": [
+    "Honor prefers-reduced-motion: reduce by removing or simplifying non-essential motion, parallax, text splits, and pinned sequences.",
+    "Maintain WCAG-conscious contrast for body text, buttons, focus states, muted text, menu prices, and form errors.",
+    "Respect semantic HTML: one main h1, logical heading hierarchy, real buttons for actions, links for navigation, and properly labelled inputs.",
+    "Ensure all navigation, menu tabs, gallery controls, reservation controls, and chatbot controls work from the keyboard.",
+    "Support visible focus outlines; never remove focus outlines without a clear accessible replacement.",
+    "Keep screen-reader text meaningful when headings are split into animated spans. Avoid broken word-by-word screen reader output; use a reliable accessible strategy such as GSAP SplitText's accessibility support or an equivalent approach.",
+    "Do not convey selected, error, success, or open states through color alone.",
+    "Keep interactive targets comfortably sized on touch screens and avoid hover-only content."
+  ],
+  "performance_and_engineering": {
+    "requirements": [
+      "Keep the page lightweight; do not add Three.js/WebGL for this brief. CSS/SVG/GSAP is sufficient.",
+      "Prefer transform and opacity animation and avoid expensive continuous effects.",
+      "Avoid a long preloader and do not block the user from reading or booking while fonts or images load.",
+      "Use lazy loading for below-the-fold imagery and reserve image dimensions to minimize cumulative layout shift.",
+      "Use passive/native scrolling and do not disable normal browser scroll behavior.",
+      "Use one source of truth for repeated restaurant contact details and chatbot FAQ answers.",
+      "No console errors, missing images, duplicate IDs, duplicate listeners, broken links, or dead buttons.",
+      "Clean up observers, event listeners, animations, and timeouts when they are no longer needed.",
+      "Keep current form validation; improve it without pretending that data is sent to a backend when it is not.",
+      "If loading fonts from Google Fonts, include a sensible system fallback and avoid invisible text during loading."
+    ],
+    "do_not": [
+      "Do not expose secrets or API keys in frontend code.",
+      "Do not silently add paid APIs or dependencies that require an account.",
+      "Do not rely exclusively on experimental CSS scroll timelines for essential visual states.",
+      "Do not introduce horizontal overflow, especially at mobile widths.",
+      "Do not animate width/height/top/left continuously when a transform would work."
+    ]
+  },
+  "responsive_validation": {
+    "test_viewports": [
+      "360x800",
+      "390x844",
+      "430x932",
+      "600x960",
+      "820x1180",
+      "1024x768",
+      "1366x768",
+      "1440x900",
+      "1920x1080"
+    ],
+    "check_at_each_size": [
+      "No horizontal page scroll or clipped headings",
+      "Hero headline and script word do not overlap or become unreadable",
+      "Navigation and reservation action remain usable",
+      "Menu tabs remain usable on touch and can be scrolled horizontally if needed",
+      "Dish cards and gallery maintain intentional crops",
+      "Reservation form labels, validation, and submit button remain visible",
+      "Chatbot does not cover mobile call/reservation actions or important controls",
+      "Motion becomes simpler where pinning/parallax would hurt mobile usability",
+      "Page remains readable and complete with reduced motion enabled"
+    ]
+  },
+  "implementation_sequence": [
+    "1. Inspect the provided HTML, handoff, manifest, CSS, JavaScript, and all six images. Briefly identify existing working interactions before editing.",
+    "2. Fix and verify all image paths using the actual uploaded project structure.",
+    "3. Extract the current color, typography, spacing, radius, and motion tokens. Preserve the existing palette and primary font pair.",
+    "4. Improve visual composition and editorial rhythm before adding motion. Ensure that the static design already looks polished.",
+    "5. Add the calligraphic accent to one short phrase and create one subtle SVG ink-stroke flourish.",
+    "6. Implement the motion system progressively: hero type reveal, section heading reveals, selective image reveals, one desktop-only story sequence, and restrained hover/tap feedback.",
+    "7. Preserve and accessibility-test navigation, menu tabs, gallery/lightbox, reservation form, newsletter form, and mobile quick actions.",
+    "8. Add the optional Ask Ember deterministic FAQ widget, wired to the real page sections and central restaurant configuration.",
+    "9. Add reduced-motion fallbacks, no-JavaScript safety for content visibility, responsive behavior, and animation cleanup.",
+    "10. Test all listed viewports, confirm images load, inspect console errors, and verify every visible control.",
+    "11. Return the complete updated source files, any new CSS/JS assets actually required, and a concise change summary. Do not return a design-only description in place of working code."
+  ],
+  "acceptance_criteria": [
+    "The site still looks recognizably like Ember & Oak and retains the charcoal, warm ember-orange, off-white, serif, and sans-serif identity.",
+    "The new visual personality comes from layout, typography, rhythm, imagery, and a few deliberate interactions—not from random visual effects.",
+    "At least one memorable calligraphic accent and one SVG ink-stroke reveal are implemented tastefully.",
+    "The hero headline and selected section headings have refined line/word reveals that do not compromise text accessibility.",
+    "A short desktop storytelling sequence exists only if it improves the brand story; on mobile it becomes a natural vertical section.",
+    "Menu tabs, gallery, reservation form, navigation, newsletter, and mobile actions continue to work.",
+    "All supplied images resolve and remain correctly cropped. If the hero image is replaced, the replacement is intentionally justified and locally available or properly licensed.",
+    "The chatbot answers only from configured restaurant data, offers useful quick replies, and has truthful unknown-question behavior.",
+    "Reduced-motion preferences are respected and the static layout remains complete when animations are unavailable.",
+    "There is no horizontal overflow, missing content, fake live booking claim, fake verified review claim, exposed secret, or broken interaction at the required viewports."
+  ],
+  "research_notes": {
+    "design_patterns_to_borrow_as_principles_not_copy": [
+      "Scroll-linked storytelling and restrained pinned sections",
+      "Kinetic editorial typography and line/word mask reveals",
+      "Selective image reveal and quiet parallax",
+      "Small hand-drawn/SVG accents for a human touch",
+      "Purposeful micro-interactions on tabs, cards, buttons, and reservation feedback",
+      "Performance-aware motion with a fully usable reduced-motion experience"
+    ],
+    "references": [
+      {
+        "name": "GSAP ScrollTrigger documentation",
+        "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+        "relevance": "Reference for scroll-triggered reveals, scrubbed animation, responsive matching, and restrained pinning."
+      },
+      {
+        "name": "GSAP SplitText documentation",
+        "url": "https://gsap.com/docs/v3/Plugins/SplitText/",
+        "relevance": "Reference for masked line and word reveals, responsive re-splitting, and screen-reader accessibility behavior."
+      },
+      {
+        "name": "MDN — CSS scroll-driven animations",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations",
+        "relevance": "Reference for progressive enhancement and scroll-driven CSS animation behavior. Do not depend on it as the only implementation path."
+      },
+      {
+        "name": "MDN — prefers-reduced-motion",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+        "relevance": "Reference for respecting operating-system motion preferences and simplifying non-essential animation."
+      },
+      {
+        "name": "MotionKit — Web Animation Trends 2026",
+        "url": "https://motionkit.io/blog/web-animation-trends-2026",
+        "relevance": "Trend survey discussing scrollytelling, kinetic/variable typography, CSS scroll animations, SVG path motion, micro-interactions, performance, and accessibility. Treat it as a pattern survey, not a universal rule."
+      },
+      {
+        "name": "Restaurant visual reference — The Chesterfield Kitchen & Bar concept",
+        "url": "https://www.webifyuk.com/",
+        "relevance": "Visual reference for a dark, food-led hero with large serif typography and a small handwritten accent. Use the principle only; do not copy its layout."
+      },
+      {
+        "name": "Restaurant visual reference — dark editorial restaurant landing page on Dribbble",
+        "url": "https://dribbble.com/shots/26208715-Modern-Restaurant-Landing-page-Dark-UI",
+        "relevance": "Visual reference for editorial contrast, dark food imagery, and varied section composition. Do not copy the design pixel-for-pixel."
+      }
+    ]
+  },
+  "final_instruction": "Now implement the upgrade using the actual supplied source files. Make confident design decisions without asking follow-up questions. Preserve the original visual identity, use motion with restraint, and prioritize a finished working responsive website over an elaborate but fragile animation demo."
+}

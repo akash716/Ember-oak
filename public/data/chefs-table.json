@@ -1,0 +1,63 @@
+{
+  "season": "Autumn Harvest & Hearth Ember Rotation",
+  "updatedAt": "2026-10-28T00:00:00Z",
+  "chefNote": "Every week our kitchen curates 4 limited-run hearth offerings guided by daily harvest from our regional farm partners and the temper of our oak coals.",
+  "specials": [
+    {
+      "id": "ct-ribeye",
+      "name": "Hearth-Seared Dry-Aged Ribeye",
+      "category": "mains",
+      "price": 48,
+      "tagline": "45-Day Bone-In Oak Roast",
+      "description": "Thick-cut Northwest Angus ribeye seared over red-hot oak coals, basted with bone marrow herb butter, blistered garden rosemary, and smoked Maldon flake salt.",
+      "tags": ["Chef's Table Exclusive", "Live Fire"],
+      "allergens": ["Dairy"],
+      "pairing": "Barolo DOCG, Paolo Scavino 2019",
+      "image": "/src/assets/images/hero_woodfire_dining_1793184664470.jpg",
+      "limitedPortions": "12 servings tonight",
+      "hearthTechnique": "Direct Coal Sear & Oak Rest"
+    },
+    {
+      "id": "ct-morels",
+      "name": "Wood-Roasted Morels & Truffled Polenta",
+      "category": "starters",
+      "price": 28,
+      "tagline": "Cascade Mountain Foraged",
+      "description": "Freshly foraged Oregon morel mushrooms blistered in brown butter, served over stone-ground heirloom corn polenta, black summer truffle shavings, and 24-month Parmigiano.",
+      "tags": ["Vegetarian", "Seasonal Forage"],
+      "allergens": ["Dairy"],
+      "pairing": "Chassagne-Montrachet, Burgundy 2021",
+      "image": "/src/assets/images/dish_mushroom_tagliatelle_1793184667423.jpg",
+      "limitedPortions": "16 servings tonight",
+      "hearthTechnique": "Cast-Iron Ember Roast"
+    },
+    {
+      "id": "ct-turbot",
+      "name": "Ember-Charred Mediterranean Turbot",
+      "category": "mains",
+      "price": 42,
+      "tagline": "Wild Coastal Catch",
+      "description": "Whole turbot fillet roasted on aromatic cedar timber over hickory embers, accompanied by saffron-braised baby fennel, salmoriglio citrus glaze, and crispy caper berries.",
+      "tags": ["Chef's Table Exclusive", "Wild Catch"],
+      "allergens": ["Fish"],
+      "pairing": "Etna Bianco DOC (Carricante), Planeta 2022",
+      "image": "/src/assets/images/dish_charred_octopus_1793184666588.jpg",
+      "limitedPortions": "8 servings tonight",
+      "hearthTechnique": "Cedar Plank Smoked"
+    },
+    {
+      "id": "ct-figs",
+      "name": "Fire-Blistered Figs & Sheep's Curd",
+      "category": "starters",
+      "price": 22,
+      "tagline": "Late Orchard Harvest",
+      "description": "Handpicked black mission figs caramelized over gentle flame embers, whipped sheep's milk curd, wildflower thyme honey, and toasted marcona almonds with sourdough crisps.",
+      "tags": ["Vegetarian", "Kitchen Favorite"],
+      "allergens": ["Dairy", "Tree Nuts (Almond)", "Gluten"],
+      "pairing": "Recioto di Soave Classico DOCG",
+      "image": "/src/assets/images/dish_burrata_tomatoes_1793184667119.jpg",
+      "limitedPortions": "20 servings tonight",
+      "hearthTechnique": "High Hearth Radiance"
+    }
+  ]
+}

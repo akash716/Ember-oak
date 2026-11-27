@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --color-canvas: #171614;
+  --color-canvas-soft: #201e1b;
+  --color-canvas-raised: #292622;
+  --color-ember-line: #45403a;
+  --color-ember-text: #f2ece2;
+  --color-ember-muted: #b9b0a5;
+  --color-ember-accent: #f28c5c;
+  --color-ember-hover: #ffad82;
+  --color-ember-ink: #21140e;
+}
+
+.font-script {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+
+@keyframes inkDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-ink {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: inkDraw 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+/* Custom scrollbar for sleek dark editorial feel */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #171614;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2a24;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f28c5c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-ink {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}
