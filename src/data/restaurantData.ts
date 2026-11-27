@@ -1,12 +1,12 @@
 import { MenuItem, RestaurantConfig, ReviewItem, StoryBeat } from '../types/restaurant';
 
 export const RESTAURANT_IMAGES = {
-  hero: '/src/assets/images/hero_woodfire_dining_1793184664470.jpg',
-  hearth: '/src/assets/images/hearth_woodfire_oven_1793184664963.jpg',
-  interior: '/src/assets/images/interior_dining_room_1793184666108.jpg',
-  octopus: '/src/assets/images/dish_charred_octopus_1793184666588.jpg',
-  pasta: '/src/assets/images/dish_mushroom_tagliatelle_1793184667423.jpg',
-  burrata: '/src/assets/images/dish_burrata_tomatoes_1793184667119.jpg',
+  hero: '/images/hero_woodfire_dining_1793184664470.jpg',
+  hearth: '/images/hearth_woodfire_oven_1793184664963.jpg',
+  interior: '/images/interior_dining_room_1793184666108.jpg',
+  octopus: '/images/dish_charred_octopus_1793184666588.jpg',
+  pasta: '/images/dish_mushroom_tagliatelle_1793184667423.jpg',
+  burrata: '/images/dish_burrata_tomatoes_1793184667119.jpg',
 };
 
 export const RESTAURANT_CONFIG: RestaurantConfig = {

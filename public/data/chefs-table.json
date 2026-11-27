@@ -13,7 +13,7 @@
       "tags": ["Chef's Table Exclusive", "Live Fire"],
       "allergens": ["Dairy"],
       "pairing": "Barolo DOCG, Paolo Scavino 2019",
-      "image": "/src/assets/images/hero_woodfire_dining_1793184664470.jpg",
+      "image": "/images/hero_woodfire_dining_1793184664470.jpg",
       "limitedPortions": "12 servings tonight",
       "hearthTechnique": "Direct Coal Sear & Oak Rest"
     },
@@ -27,7 +27,7 @@
       "tags": ["Vegetarian", "Seasonal Forage"],
       "allergens": ["Dairy"],
       "pairing": "Chassagne-Montrachet, Burgundy 2021",
-      "image": "/src/assets/images/dish_mushroom_tagliatelle_1793184667423.jpg",
+      "image": "/images/dish_mushroom_tagliatelle_1793184667423.jpg",
       "limitedPortions": "16 servings tonight",
       "hearthTechnique": "Cast-Iron Ember Roast"
     },
@@ -41,7 +41,7 @@
       "tags": ["Chef's Table Exclusive", "Wild Catch"],
       "allergens": ["Fish"],
       "pairing": "Etna Bianco DOC (Carricante), Planeta 2022",
-      "image": "/src/assets/images/dish_charred_octopus_1793184666588.jpg",
+      "image": "/images/dish_charred_octopus_1793184666588.jpg",
       "limitedPortions": "8 servings tonight",
       "hearthTechnique": "Cedar Plank Smoked"
     },
@@ -55,7 +55,7 @@
       "tags": ["Vegetarian", "Kitchen Favorite"],
       "allergens": ["Dairy", "Tree Nuts (Almond)", "Gluten"],
       "pairing": "Recioto di Soave Classico DOCG",
-      "image": "/src/assets/images/dish_burrata_tomatoes_1793184667119.jpg",
+      "image": "/images/dish_burrata_tomatoes_1793184667119.jpg",
       "limitedPortions": "20 servings tonight",
       "hearthTechnique": "High Hearth Radiance"
     }
